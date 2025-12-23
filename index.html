@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>مراقبة الأسعار - n8n</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            direction: rtl;
+        }
+        .price-box {
+            border: 3px solid #4CAF50;
+            padding: 30px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        .price {
+            font-size: 48px;
+            color: #2196F3;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .info {
+            background-color: #e7f3fe;
+            border-right: 6px solid #2196F3;
+            padding: 15px;
+            margin: 30px auto;
+            width: 80%;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 صفحة اختبار مراقبة الأسعار</h1>
+    <p>هذه الصفحة لاختبار n8n ومراقبة تغييرات الأسعار</p>
+    
+    <div class="price-box">
+        <h2>سعر البيتكوين</h2>
+        <div class="price" id="btc-price">$45,321.50</div>
+        <button onclick="changePrice()">تغيير السعر</button>
+        <button onclick="randomPrice()">سعر عشوائي</button>
+    </div>
+    
+    <div class="info">
+        <h3>معلومات للمراقبة في n8n:</h3>
+        <p><strong>CSS Selector للسعر:</strong> <code>#btc-price</code></p>
+        <p><strong>رابط الصفحة:</strong> https://username.github.io</p>
+        <p><strong>تحديث تلقائي:</strong> كل 30 ثانية</p>
+    </div>
+
+    <script>
+    function changePrice() {
+        const currentPrice = document.getElementById('btc-price').textContent;
+        const newPrice = prompt('أدخل السعر الجديد:', currentPrice);
+        if (newPrice) {
+            document.getElementById('btc-price').textContent = newPrice;
+            document.getElementById('btc-price').style.color = '#ff0000';
+            setTimeout(() => {
+                document.getElementById('btc-price').style.color = '#2196F3';
+            }, 1000);
+        }
+    }
+    
+    function randomPrice() {
+        const randomValue = (Math.random() * 10000 + 40000).toFixed(2);
+        document.getElementById('btc-price').textContent = '$' + randomValue;
+        document.getElementById('btc-price').style.color = '#9C27B0';
+        setTimeout(() => {
+            document.getElementById('btc-price').style.color = '#2196F3';
+        }, 1000);
+    }
+    
+    // تحديث تلقائي كل 30 ثانية
+    setInterval(randomPrice, 30000);
+    </script>
+</body>
+</html>
